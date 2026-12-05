@@ -63,7 +63,7 @@ fun main() {
 
 // print solution for part 1
     println("*******************************")
-    println("--- Day 1: Fulminating Farmland ---")
+    println("--- Day 2: Fulminating Farmland ---")
     println("*******************************")
     println("Solution for part1")
     println("   The program would cause the robot to travel a distance of $solution1 if you multiply together the three IDs which appear most often")
