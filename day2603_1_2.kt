@@ -75,7 +75,7 @@ fun main() {
 
 // print solution for part 1
     println("*******************************")
-    println("--- Day 1: Foggy Forest ---")
+    println("--- Day 3: Foggy Forest ---")
     println("*******************************")
     println("Solution for part1")
     println("   The map contains $solution1 squares")
