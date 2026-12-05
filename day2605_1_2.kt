@@ -1,56 +1,57 @@
 import java.io.File
 import kotlin.math.*
 
-fun selectTime(in1: List<String>): Int {
-    var number = 0
-    in1.forEach {
-                    when (it) {
-                        "[9]" -> if (number <=999) number = (number.toString() + "9").toInt()
-                        "[*9]" -> if (number*9 < 10000) number = number * 9
-                        "[/2]" -> number = number / 2
-                        "[1->9]" -> number = number.toString().replace("1","9").toInt()
-                        "[oct]" -> if (number.toString(8).length < 5) number = number.toString(8).toInt()
-                        "[bksp]" -> {
-                            if (number > 10) number = number.toString().dropLast(1).toInt()
-                            else number = 0
-                        }
-                    }
-                }
+fun selectNextTime(in1: String, in2: Int): Int {
+    var number = in2
+    when (in1) {
+        "[9]" -> if (number <=999) number = (number.toString() + "9").toInt()
+        "[*9]" -> if (number*9 < 10000) number = number * 9
+        "[/2]" -> number = number / 2
+        "[1->9]" -> number = number.toString().replace("1","9").toInt()
+        "[oct]" -> if (number.toString(8).length < 5) number = number.toString(8).toInt()
+        "[bksp]" -> {
+            if (number > 10) number = number.toString().dropLast(1).toInt()
+            else number = 0
+        }
+    }
     return number
 }
 
-fun rhythmicFactory(): Int {
-    var puzzleInput = "[9] [*9] [/2] [1->9] [oct] [bksp]"
-    val instructions = puzzleInput.split(" ")
-    var result = 0
-    val numbersPossible = mutableListOf<Int>()
+fun rhythmicFactory(in1: Int): Int {
     
-    instructions.forEach {
-        val firstButton = it
-        numbersPossible.add(selectTime(listOf(it)))
-        instructions.forEach {
-            val secondButton = it
-            numbersPossible.add(selectTime(listOf(firstButton, secondButton)))
+    val activeNumbers = mutableListOf<Int>()
+    val passiveNumbers = mutableListOf<Int>()
+    activeNumbers.add(0)
+    
+    val puzzleInput = "[9] [*9] [/2] [1->9] [oct] [bksp]"
+
+    val instructions = puzzleInput.split(" ")
+    
+    var n=0
+    var partSelector = false
+    if (in1 == 2) partSelector = true
+    while(!activeNumbers.isEmpty() && (n < 3 || partSelector)) {
+        val activeNumbersNew = mutableListOf<Int>()
+        n += 1
+        activeNumbers.forEach{
+            val currentNumber = it
             instructions.forEach {
-                val thirdButton = it
-                numbersPossible.add(selectTime(listOf(firstButton, secondButton, thirdButton)))
+                val dut = selectNextTime(it, currentNumber)
+                if (!activeNumbers.contains(dut) && !passiveNumbers.contains(dut)) activeNumbersNew.add(dut)
             }
         }
+        passiveNumbers.addAll(activeNumbers.distinct())
+        activeNumbers.clear()
+        activeNumbers.addAll(activeNumbersNew.distinct())
     }
-
-    return numbersPossible.distinct().sum()
-}
-
-fun rhythmicFactory2(in1: Int): Int {
-
-    return 1
+    return passiveNumbers.sum() + activeNumbers.sum()
 }
 
 fun main() {
     var t1 = System.currentTimeMillis()
 
-    val solution1 = rhythmicFactory()
-    val solution2 = rhythmicFactory2(2)
+    val solution1 = rhythmicFactory(1)
+    val solution2 = rhythmicFactory(2)
 
 // print solution for part 1
     println("*******************************")
