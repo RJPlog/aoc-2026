@@ -46,7 +46,7 @@ fun main() {
 
 // print solution for part 1
     println("*******************************")
-    println("--- Day 1: Perilous Pier ---")
+    println("--- Day 4: Perilous Pier ---")
     println("*******************************")
     println("Solution for part1")
     println("   $solution1")
